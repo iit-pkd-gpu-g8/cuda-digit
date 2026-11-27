@@ -1,4 +1,4 @@
-#include "../include/loader.h"
+#include <loader.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -38,7 +38,7 @@ Data GenData(char *train_data_path, char *train_label_path,
 
   // verify
   if (train_images_magic != 2051 ||
-      data.row_size != 28 && data.col_size != 28) {
+      (data.row_size != 28 && data.col_size != 28)) {
     printf("Error: invalid trianing image verify source\n");
     exit(1);
   }
@@ -47,11 +47,11 @@ Data GenData(char *train_data_path, char *train_label_path,
 
   unsigned char buffer[data.row_size * data.col_size];
 
-  for (int i = 0; i < data.train_size; i++) {
+  for (unsigned int i = 0; i < data.train_size; i++) {
     fread(buffer, 1, data.row_size * data.col_size, train_img);
 
-    for (int j = 0; j < data.row_size; j++) {
-      for (int k = 0; k < data.col_size; k++) {
+    for (unsigned int j = 0; j < data.row_size; j++) {
+      for (unsigned int k = 0; k < data.col_size; k++) {
         train_img_set[i].data[j][k] =
             (float)buffer[j * data.col_size + k] / 255.0f;
       }
@@ -85,7 +85,7 @@ Data GenData(char *train_data_path, char *train_label_path,
     }
   */
 
-  for (int i = 0; i < data.train_size; i++) {
+  for (unsigned int i = 0; i < data.train_size; i++) {
     unsigned char label;
     fread(&label, 1, 1, train_labels);
     train_img_set[i].label = label;
@@ -118,11 +118,11 @@ Data GenData(char *train_data_path, char *train_label_path,
 
   unsigned char buffer2[data.row_size * data.col_size];
 
-  for (int i = 0; i < data.test_size; i++) {
+  for (unsigned int i = 0; i < data.test_size; i++) {
     fread(buffer2, 1, data.row_size * data.col_size, test_img);
 
-    for (int j = 0; j < data.row_size; j++) {
-      for (int k = 0; k < data.col_size; k++) {
+    for (unsigned int j = 0; j < data.row_size; j++) {
+      for (unsigned int k = 0; k < data.col_size; k++) {
         test_img_set[i].data[j][k] =
             (float)buffer2[j * data.col_size + k] / 255.0f;
       }

@@ -9,6 +9,8 @@ This attempts to create directories as required to validate the path.
 python fetch.py <path>
 ```
 
+This path represents the `<dataset-root-directory>` arguement for the CNN executable
+
 > [!WARNING]
 > This fetches the dataset in raw IDX format
 

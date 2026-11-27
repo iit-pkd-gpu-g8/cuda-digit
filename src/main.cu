@@ -1,7 +1,7 @@
-#include "../include/layer.cuh"
-#include "../include/loader.h"
 #include <cuda_runtime.h>
 #include <iostream>
+#include <layer.cuh>
+#include <loader.h>
 #include <stdlib.h>
 #include <string>
 

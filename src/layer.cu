@@ -1,4 +1,4 @@
-#include "../include/layer.cuh"
+#include <layer.cuh>
 
 // Learning rate used by the backward bias updates
 static const float dt = 1.0E-01f;
