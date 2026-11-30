@@ -31,3 +31,15 @@ using Nsight systems package
 | :---: | :---: | :---: | :--- |
 | **95.2** | 2,090,414 | 2,704 | `[CUDA memset]` |
 | **4.8** | 105,502 | 148 | `[CUDA memcpy Host-to-Device]` |
+
+## Observation
+The profiling results indicate the followinf results
+* `BackwardCLWeight` is the most expensive individual kernel accounting for 18.7% of kernel execution time
+* `BackwardPLBias` accounts for 13.5%
+* `BackwardCLBias` accounts for 12.0%
+
+Memory summary indicate that the initialization accounts for 95.2% of the recoreded memory operation time
+
+## Conclusion
+* Optimize GPU memory access and kernel execution time
+* Minimize memory initialization
